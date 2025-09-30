@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Habits — Cyber Game Demo</title>
+  <meta name="description" content="A simple cybersecurity habits reflection game demo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div class="brand-copy">
+        <span class="brand-line-1">Hogan Lovells</span>
+        <span class="brand-line-2">Secure Habits</span>
+      </div>
+    </div>
+    <a class="gh-link" href="#" id="restartBtn" title="Restart the game">Restart</a>
+  </header>
+
+  <main class="shell">
+    <section class="hero glass">
+      <h1>Think fast. Stay safe.</h1>
+      <p>Five quick scenarios inspired by everyday work. Choose what you’d do. Your <strong>health</strong> starts at 10 and drops for risky actions. Reach <strong>0</strong> and the run ends.</p>
+      <div class="status">
+        <div class="health">
+          <span>Health</span>
+          <div class="bar">
+            <div id="healthFill" class="fill" style="width: 100%"></div>
+          </div>
+          <div id="healthValue" class="value">10 / 10</div>
+        </div>
+        <div class="progress">
+          <span>Progress</span>
+          <div class="dots" id="progressDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="question-wrap">
+        <h2 id="questionText">Loading…</h2>
+        <div id="options" class="options"></div>
+      </div>
+      <div id="rationale" class="rationale" hidden></div>
+    </section>
+
+    <section id="endScreen" class="end-screen glass" hidden>
+      <div class="end-inner">
+        <h2 id="endTitle">Great effort!</h2>
+        <p id="endSummary">Here’s how you did and what to do next.</p>
+        <div class="end-metrics">
+          <div class="metric">
+            <div class="metric-label">Final health</div>
+            <div class="metric-value" id="finalHealth">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Run summary</div>
+            <div class="metric-value" id="runLabel">—</div>
+          </div>
+        </div>
+        <div class="resources">
+          <h3>Follow‑up</h3>
+          <ul>
+            <li><a href="#" onclick="return false;">Celebrate: Share your score with your team</a></li>
+            <li><a href="#" onclick="return false;">Level up: Review our phishing spot‑check guide (PDF)</a></li>
+            <li><a href="#" onclick="return false;">Improve: Book a 15‑min “Ask SecOps” clinic</a></li>
+          </ul>
+        </div>
+        <div class="end-actions">
+          <button id="playAgain" class="btn solid">Play again</button>
+          <button id="viewBreakdown" class="btn ghost">View question breakdown</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="breakdown" class="breakdown card" hidden>
+      <h3>Your choices</h3>
+      <ol id="breakdownList" class="breakdown-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Demo prototype for an internal cyber awareness mini‑game. Visual style loosely inspired by Hogan Lovells.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

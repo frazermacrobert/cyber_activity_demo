@@ -1,0 +1,120 @@
+/* Secure Habits demo — styles */
+:root{
+  --bg:#0e0f10;
+  --panel:#15171a;
+  --ink:#e9f0e6;
+  --muted:#a5b0a3;
+  --accent:#c4d600; /* Hogan Lovells‑like lime */
+  --accent-ink:#0a0b0a;
+  --danger:#ff5a5f;
+  --ok:#39d98a;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #1e2520 0%, transparent 60%),
+    radial-gradient(1000px 800px at 100% 0%, #1a1f1b 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+}
+
+.site-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 24px;
+  position:sticky; top:0; z-index:10;
+  background: linear-gradient(180deg, rgba(14,15,16,.85), rgba(14,15,16,.35));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.brand-mark{width:40px; height:40px; border-radius:4px; background:var(--accent); box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.brand-copy{display:flex; flex-direction:column}
+.brand-line-1{font-weight:800; letter-spacing:.2px; color:var(--accent); text-shadow:0 0 0 rgba(0,0,0,0)}
+.brand-line-2{font-weight:600; font-size:13px; color:var(--ink); opacity:.9}
+
+.gh-link{color:var(--ink); text-decoration:none; font-weight:600; opacity:.8; border:1px solid rgba(255,255,255,.12); padding:8px 12px; border-radius:999px}
+.gh-link:hover{opacity:1; border-color: rgba(255,255,255,.3)}
+
+.shell{max-width:980px; margin:32px auto; padding:0 16px; display:grid; gap:16px}
+.hero.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: var(--shadow);
+  padding:24px;
+  border-radius: var(--radius);
+}
+.hero h1{font-size:34px; margin:0 0 8px 0; letter-spacing:.2px}
+.hero p{margin:0; color:var(--muted)}
+
+.status{display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:16px}
+.health span, .progress span{display:block; font-size:12px; letter-spacing:.3px; text-transform:uppercase; color:var(--muted)}
+.bar{height:14px; background:#0c0d0e; border:1px solid rgba(255,255,255,.12); border-radius:999px; overflow:hidden}
+.fill{height:100%; background: linear-gradient(90deg, var(--accent), #d6ea00); transition: width .4s ease}
+.value{font-weight:700; margin-top:6px}
+
+.dots{display:flex; gap:8px; margin-top:6px}
+.dots .dot{width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15)}
+.dots .dot.active{background:var(--accent); border-color: #e7ffa3}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:24px;
+}
+.question-wrap h2{margin:0 0 12px 0; font-size:24px}
+.options{display:grid; gap:10px}
+.btn{
+  appearance:none; border:1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.02);
+  color:var(--ink); padding:12px 14px; border-radius:12px; font-weight:600; cursor:pointer;
+  transition: transform .04s ease, border-color .2s ease, background .2s ease;
+}
+.btn:hover{border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06)}
+.btn:active{transform: translateY(1px)}
+.btn.solid{background: var(--accent); color:var(--accent-ink); border-color: #d6ea00}
+.btn.ghost{background: transparent}
+
+.rationale{
+  margin-top:14px; padding:14px; border-left:3px solid var(--accent); background: rgba(196,214,0,.08); border-radius: 8px;
+  color: var(--ink);
+}
+
+.end-screen{
+  padding:24px; border-radius: var(--radius); box-shadow: var(--shadow); margin-top:8px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+}
+.end-metrics{display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin:16px 0}
+.metric{background: rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:12px}
+.metric-label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.3px}
+.metric-value{font-size:22px; font-weight:700; margin-top:4px}
+.resources ul{margin:0; padding-left:18px}
+.resources li{margin:6px 0}
+.end-actions{margin-top:16px; display:flex; gap:10px}
+
+.breakdown-list{margin:0; padding-left:18px}
+.breakdown-list li{margin:8px 0; color: var(--muted)}
+.breakdown-list li span{color: var(--ink); font-weight:600}
+
+.site-footer{opacity:.7; text-align:center; font-size:13px; padding:24px 0 40px 0}
+
+.toast{
+  position: fixed; left:50%; bottom:24px; transform: translateX(-50%);
+  background:#121314; border:1px solid rgba(255,255,255,.18); padding:12px 14px; border-radius:999px;
+  box-shadow: var(--shadow); white-space:nowrap;
+}
+.toast.bad{border-color: rgba(255,90,95,.45);}
+.toast.good{border-color: rgba(57,217,138,.45);}
+
+@media (max-width:720px){
+  .status{grid-template-columns: 1fr}
+  .end-metrics{grid-template-columns: 1fr}
+}
